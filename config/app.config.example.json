@@ -1,0 +1,7 @@
+{
+  "serviceName": "OpsBoard API",
+  "healthEndpoint": "/health",
+  "statusEndpoint": "/status",
+  "protectedRoutePrefix": "/api",
+  "notes": "Primary runtime config is sourced from environment variables."
+}
