@@ -1,0 +1,79 @@
+name: Release checklist
+description: Use this before merging or publishing key changes.
+title: "release: <short summary>"
+labels:
+  - release
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use this checklist to confirm readiness before release.
+  - type: input
+    id: version
+    attributes:
+      label: Version or milestone
+      description: Tag, milestone name, or sprint identifier.
+      placeholder: v1.0.0
+    validations:
+      required: true
+  - type: textarea
+    id: scope
+    attributes:
+      label: Release scope
+      description: What features/fixes are included?
+      placeholder: |
+        - Added...
+        - Fixed...
+    validations:
+      required: true
+  - type: checkboxes
+    id: quality
+    attributes:
+      label: Quality gates
+      options:
+        - label: CI passed (lint, tests, build)
+          required: true
+        - label: Manual smoke tests completed
+          required: true
+        - label: Docker image builds successfully
+          required: true
+  - type: checkboxes
+    id: security
+    attributes:
+      label: Security checks
+      options:
+        - label: No secrets/credentials committed
+          required: true
+        - label: Environment variables validated and documented
+          required: true
+        - label: Security checklist reviewed (`docs/security-checklist.md`)
+          required: true
+  - type: checkboxes
+    id: operations
+    attributes:
+      label: Operations readiness
+      options:
+        - label: Health endpoint verified (`/health`)
+          required: true
+        - label: Logging behavior reviewed
+          required: true
+        - label: Rollback steps confirmed (`scripts/rollback.sh`)
+          required: true
+  - type: textarea
+    id: risks
+    attributes:
+      label: Known risks and mitigations
+      description: Be explicit about any unresolved concerns.
+      placeholder: |
+        Risk:
+        Mitigation:
+    validations:
+      required: false
+  - type: textarea
+    id: notes
+    attributes:
+      label: Post-release notes
+      description: Add verification notes after release.
+      placeholder: Deployment timestamp, smoke-test results, follow-up items.
+    validations:
+      required: false
